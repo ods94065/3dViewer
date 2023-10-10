@@ -29,7 +29,7 @@ class XMLToolbox:
         cmd = [self.java, '-jar', self.buildsite]
         subprocess.run(cmd, check=True)
 
-    def transform(self, stylesheet, src, dest, includes=False):
+    def transform(self, stylesheet, src, dest, includes=False, params=None):
         """Use XSLT to transform one input file to an output file.
 
         Note that XSLT enables additional output to be written on the side.
@@ -46,6 +46,9 @@ class XMLToolbox:
             cmd.append('-xi')
         if self.verbose:
             cmd.append('verbose=true')
+        if params:
+            for k, v in params.items():
+                cmd.append(f'{k}={v}')
         destdir = os.path.dirname(dest)
         if destdir:
             cmd.append('destdir=' + destdir)
