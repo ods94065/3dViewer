@@ -13,7 +13,9 @@ import tools.build.xmltoolbox
 logging.basicConfig(level=logging.INFO, stream=sys.stdout, format='%(levelname)s: %(message)s')
 log = logging.getLogger('export_translations')
 
-config = tools.build.config.Config()
+config = tools.build.config.loadConfigFromFile('build_config.xml')
+config.verbose = True
+tools.build.config.resolveToolLocations(config)
 cache = tools.build.cache.XMLDocumentCache()
 toolbox = tools.build.xmltoolbox.XMLToolbox(config)
 ctx = tools.build.context.Context(config=config, toolbox=toolbox, cache=cache)
